@@ -13,9 +13,12 @@ function App() {
 
   useEffect(() => {
     async function startNewGame() {
-      const response = await fetch("http://localhost:3000/games", {
-        method: "POST",
-      });
+      const response = await fetch(
+        "https://wheres-waldo-qlwz.onrender.com/games",
+        {
+          method: "POST",
+        },
+      );
       const data = await response.json();
 
       setGame(data);
@@ -24,7 +27,9 @@ function App() {
     startNewGame();
 
     async function getCharacters() {
-      const response = await fetch("http://localhost:3000/characters");
+      const response = await fetch(
+        "https://wheres-waldo-qlwz.onrender.com/characters",
+      );
 
       const data = await response.json();
 
@@ -56,7 +61,7 @@ function App() {
     const y = (target.y / rect.height) * 100;
 
     const response = await fetch(
-      `http://localhost:3000/games/${game.id}/guess`,
+      `https://wheres-waldo-qlwz.onrender.com/games/${game.id}/guess`,
       {
         method: "POST",
         headers: {
@@ -84,7 +89,9 @@ function App() {
   }
 
   async function getScoreboard() {
-    const response = await fetch(`http://localhost:3000/scores`);
+    const response = await fetch(
+      `https://wheres-waldo-qlwz.onrender.com/scores`,
+    );
 
     const data = await response.json();
 
@@ -94,15 +101,18 @@ function App() {
   async function handleScoreSubmit(e) {
     e.preventDefault();
 
-    const response = await fetch(`http://localhost:3000/scores/${game.id}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
+    const response = await fetch(
+      `https://wheres-waldo-qlwz.onrender.com/scores/${game.id}`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name,
+        }),
       },
-      body: JSON.stringify({
-        name,
-      }),
-    });
+    );
 
     const data = await response.json();
 
