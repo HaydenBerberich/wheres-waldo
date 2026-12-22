@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "start": "node app.js"
+  },
   "type": "module",
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
