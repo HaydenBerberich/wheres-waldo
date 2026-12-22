@@ -1,0 +1,48 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Character {
+  id           Int              @id @default(autoincrement())
+  name         String
+  x            Float
+  y            Float
+  foundInGames FoundCharacter[]
+}
+
+model Game {
+  id              Int              @id @default(autoincrement())
+  startedAt       DateTime         @default(now())
+  completedAt     DateTime?
+  foundCharacters FoundCharacter[]
+  score           Score?
+}
+
+model FoundCharacter {
+  id          Int       @id @default(autoincrement())
+  character   Character @relation(fields: [characterId], references: [id])
+  characterId Int
+  game        Game      @relation(fields: [gameId], references: [id])
+  gameId      Int
+
+  @@unique([gameId, characterId])
+}
+
+model Score {
+  id        Int      @id @default(autoincrement())
+  gameId    Int      @unique
+  game      Game     @relation(fields: [gameId], references: [id])
+  timeMs    Int
+  name      String
+  createdAt DateTime @default(now())
+}
