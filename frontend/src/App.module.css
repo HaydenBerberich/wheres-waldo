@@ -1,0 +1,28 @@
+.image {
+    display: block;
+    max-width: 100%;
+}
+
+.imageContainer {
+    position: relative;
+    width: fit-content;
+}
+
+.key {
+    width: 25%;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.targetBox {
+  position: absolute;
+  width: 6%;
+  aspect-ratio: 1 / 1;
+  border: 3px solid red;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
