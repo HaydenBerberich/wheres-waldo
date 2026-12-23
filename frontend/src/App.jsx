@@ -132,7 +132,7 @@ function App() {
         Find Waldo, Woof, Wenda, Wizard Whitebeard, and Odlaw. Click and select
         characters.
       </p>
-      <img className={styles.key} src="../public/images/key.jpg" alt="Key" />
+      <img className={styles.key} src="/images/key.jpg" alt="Key" />
       {characters && target && (
         <form onSubmit={handleSubmit}>
           <select
@@ -187,7 +187,7 @@ function App() {
         <img
           ref={imageRef}
           className={styles.image}
-          src="../public/images/wheres-waldo.jpeg"
+          src="/images/wheres-waldo.jpeg"
           alt="Where's Waldo"
         />
       </div>
